@@ -50,6 +50,11 @@ app.use((request, response, next) => {
   return next()
 })
 app.use(express.json({ limit: '10kb' }))
+app.get('/', (request, response) => response.json({
+  name: 'Flipmart API',
+  status: 'ok',
+  health: '/api/health',
+}))
 app.get('/api/health', (request, response) => response.json({ status: 'ok' }))
 app.use('/api/auth', authRoutes)
 app.use('/api/products', productRoutes)
