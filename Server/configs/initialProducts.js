@@ -1,0 +1,18 @@
+module.exports = [
+  { name: 'Everyday inkjet printer', image: 'photo-1498049794561-7780e7231661', price: 89, oldPrice: 99, category: 'Electronics', section: 'featured', stock: 18, active: true },
+  { name: 'Marius mirrorless camera', image: 'photo-1516035069371-29a1b244cc32', price: 155, oldPrice: 199, category: 'Cameras', section: 'featured', stock: 9, active: true },
+  { name: 'Rorbi 4K television', image: 'photo-1593359677879-a4bb92f829d1', price: 79, category: 'Electronics', section: 'featured', stock: 12, active: true },
+  { name: 'Morbi pendant lamp', image: 'photo-1507473885765-e6ed057f782c', price: 45, oldPrice: 55, category: 'Home & Living', section: 'featured', stock: 5, active: true },
+  { name: 'Fusce wireless controller', image: 'photo-1606144042614-b2417e99c4e3', price: 99, oldPrice: 100, category: 'Gaming', section: 'featured', stock: 14, active: true },
+  { name: 'The sunshine linen set', image: 'photo-1539109136881-3be0616acf4b', price: 86, oldPrice: 110, category: 'Clothing', section: 'fashion', stock: 20, active: true },
+  { name: 'Soft days knit dress', image: 'photo-1529139574466-a303027c1d8b', price: 72, category: 'Clothing', section: 'fashion', stock: 11, active: true },
+  { name: 'The weekend edit', image: 'photo-1483985988355-763728e1935b', price: 98, oldPrice: 125, category: 'Clothing', section: 'fashion', stock: 8, active: true },
+  { name: 'City lights mini', image: 'photo-1515886657613-9f3515b0c78f', price: 64, category: 'Clothing', section: 'fashion', stock: 16, active: true },
+  { name: 'Modern muse blazer', image: 'photo-1534528741775-53994a69daeb', price: 118, oldPrice: 150, category: 'Clothing', section: 'fashion', stock: 7, active: true },
+  { name: 'Golden hour co-ord', image: 'photo-1524504388940-b1c1722653e1', price: 79, category: 'Clothing', section: 'fashion', stock: 13, active: true },
+  { name: 'The modern weekend suit', image: 'photo-1617137968427-85924c800a22', price: 189, oldPrice: 240, category: "Men's Fashion", section: 'mens', stock: 6, active: true },
+  { name: 'Everyday tailored layers', image: 'photo-1618354691373-d851c5c3a990', price: 125, category: "Men's Fashion", section: 'mens', stock: 10, active: true },
+  { name: 'Studio wireless headphones', image: 'photo-1505740420928-5e560c06d30e', price: 74, oldPrice: 99, category: 'Audio', section: 'featured', stock: 24, active: true },
+  { name: 'Sculpted ceramic vase', image: 'photo-1578500494198-246f612d3b3d', price: 38, category: 'Home & Living', section: 'featured', stock: 15, active: true },
+  { name: 'Classic leather sneakers', image: 'photo-1542291026-7eec264c27ff', price: 92, oldPrice: 120, category: "Men's Fashion", section: 'mens', stock: 17, active: true },
+]
