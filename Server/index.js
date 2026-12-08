@@ -9,13 +9,18 @@ const vendorRoutes = require('./routes/vendorRoutes')
 
 const app = express()
 const port = Number(process.env.PORT) || 5000
-const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173')
+const configuredOrigins = (process.env.FRONTEND_ORIGIN || '')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean)
+const defaultOrigins = ['https://flip-mart-b769.vercel.app']
+if (process.env.NODE_ENV !== 'production') {
+  defaultOrigins.push('http://localhost:5173')
+}
+const allowedOrigins = new Set([...defaultOrigins, ...configuredOrigins])
 
 function isAllowedOrigin(origin) {
-  if (allowedOrigins.includes(origin)) return true
+  if (allowedOrigins.has(origin)) return true
   if (process.env.NODE_ENV !== 'development') return false
 
   try {
@@ -55,7 +60,22 @@ app.get('/', (request, response) => response.json({
   status: 'ok',
   health: '/api/health',
 }))
-app.get('/api/health', (request, response) => response.json({ status: 'ok' }))
+app.get('/api/health', async (request, response, next) => {
+  try {
+    await connectDB()
+    return response.json({ status: 'ok' })
+  } catch (error) {
+    return next(error)
+  }
+})
+app.use('/api', async (request, response, next) => {
+  try {
+    await connectDB()
+    return next()
+  } catch (error) {
+    return next(error)
+  }
+})
 app.use('/api/auth', authRoutes)
 app.use('/api/products', productRoutes)
 app.use('/api/admin', adminRoutes)
@@ -66,6 +86,16 @@ app.use((error, request, response, next) => {
 
   if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
     return response.status(400).json({ message: 'Request body must be valid JSON.' })
+  }
+
+  if (
+    error.message === 'MONGODB_URI is required to start the authentication API.' ||
+    error.name === 'MongooseServerSelectionError'
+  ) {
+    console.error('Database connection unavailable:', error.message)
+    return response.status(503).json({
+      message: 'Database is unavailable. Check the backend MONGODB_URI configuration and database network access.',
+    })
   }
 
   console.error('Authentication API error:', error)
